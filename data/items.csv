@@ -1,0 +1,21 @@
+item_id,item_name,unit,base_weekly,unit_cost_usd,shelf_weeks,season
+ACT,Artemether-Lumefantrine 20/120mg,pack of 24,30,1.2,52,malaria
+RDT,Malaria rapid diagnostic test,test,45,0.45,39,malaria
+PCM,Paracetamol 500mg,strip of 10,60,0.15,104,malaria_mild
+AMX,Amoxicillin 250mg dispersible,pack of 10,25,0.4,78,respiratory
+ORS,Oral rehydration salts,sachet,35,0.1,52,diarrhoea
+ZNC,Zinc 20mg,pack of 10,20,0.3,52,diarrhoea
+OXY,Oxytocin 10IU,ampoule,6,0.35,13,none
+MGS,Magnesium sulfate 50%,ampoule,3,0.6,52,none
+FEF,Ferrous sulfate + folic acid,strip,30,0.08,78,none
+MTZ,Metronidazole 200mg,strip,15,0.12,78,diarrhoea
+CTX,Cotrimoxazole 480mg,strip,12,0.15,78,none
+CIP,Ciprofloxacin 500mg,strip,8,0.25,78,none
+IBU,Ibuprofen 400mg,strip,20,0.12,104,none
+RL,Ringer's lactate 500ml,bag,8,0.9,52,malaria
+GLV,Examination gloves,box of 100,4,5.0,156,none
+SYR,Syringe 5ml with needle,piece,50,0.06,156,none
+CHX,Chlorhexidine 7.1% gel,tube,4,0.8,26,none
+SP,Sulfadoxine-pyrimethamine (IPTp),pack of 3,10,0.3,52,none
+ALB,Albendazole 400mg,tablet,10,0.05,78,none
+GEN,Gentamicin 80mg,ampoule,5,0.2,52,none

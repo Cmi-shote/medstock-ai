@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedStock AI · Smarter clinic supplies, less waste</title>
+<meta name="description" content="AI demand forecasting for clinic medical supplies. 10Alytics Global Hackathon 2026, SDG 12.">
+<style>
+:root{
+  --bg:#f3f6f5;--card:#fff;--ink:#14231f;--muted:#5d6f6a;--line:#e1e8e6;
+  --brand:#0f766e;--brand-2:#14b8a6;--brand-soft:#e6f5f3;
+  --red:#c2410c;--red-soft:#fdeee6;--amber:#b45309;--amber-soft:#fdf3e2;--green:#15803d;--green-soft:#e8f6ec;
+  --grey:#94a3b8;--r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif}
+body{display:flex;justify-content:center}
+.app{width:100%;max-width:440px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:84px}
+@media(min-width:700px){body{padding:24px 0}.app{min-height:calc(100vh - 48px);border-radius:28px;box-shadow:0 20px 60px rgba(15,60,50,.15);overflow:hidden;border:1px solid var(--line)}}
+header{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:18px 18px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.2px}
+.logo{width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.sub{opacity:.85;font-size:13px;margin-top:2px}
+select{margin-top:14px;width:100%;appearance:none;border:0;border-radius:12px;padding:11px 40px 11px 14px;font:600 15px inherit;font-family:inherit;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230f766e' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center}
+main{padding:16px}
+h2{font-size:17px;margin:4px 0 10px;letter-spacing:-.2px}
+h3{font-size:14px;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border-radius:var(--r);padding:12px 14px;border:1px solid var(--line)}
+.kpi .v{font-size:24px;font-weight:750;letter-spacing:-.5px}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.kpi.red .v{color:var(--red)}.kpi.amber .v{color:var(--amber)}.kpi.green .v{color:var(--green)}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row:active{background:#f7faf9}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.grow{flex:1;min-width:0}
+.name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12.5px;color:var(--muted)}
+.pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.pill.red{background:var(--red-soft);color:var(--red)}.pill.amber{background:var(--amber-soft);color:var(--amber)}.pill.green{background:var(--green-soft);color:var(--green)}.pill.grey{background:#eef2f1;color:var(--muted)}
+.chev{color:var(--grey)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:700 15px inherit;font-family:inherit;background:var(--brand);color:#fff;cursor:pointer;margin-top:12px}
+.btn.ghost{background:var(--brand-soft);color:var(--brand)}
+.btn:disabled{background:#cbd5d2;color:#fff}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.banner{background:var(--brand-soft);border:1px solid #c7e9e4;color:#134e48;border-radius:var(--r);padding:12px 14px;font-size:13.5px;margin-bottom:12px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+@media(min-width:700px){nav{position:absolute;bottom:0}}
+nav button{flex:1;border:0;background:none;padding:6px 0;font:600 11.5px inherit;font-family:inherit;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-radius:10px}
+nav button.on{color:var(--brand);background:var(--brand-soft)}
+nav svg{width:22px;height:22px}
+.sheet-bg{position:fixed;inset:0;background:rgba(10,30,25,.45);display:none;z-index:20}
+.sheet{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;z-index:21;padding:8px 18px 24px;display:none}
+.sheet.open,.sheet-bg.open{display:block}
+.grab{width:40px;height:5px;border-radius:9px;background:#d5dedb;margin:4px auto 12px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 2px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:8px 4px;border-top:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;border-top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.why{background:#f6f9f8;border-radius:12px;padding:12px;font-size:13.5px;margin-top:12px}
+.why b{color:var(--brand)}
+.cmp{padding:12px 14px;border-top:1px solid var(--line)}
+.cmp:first-child{border-top:0}
+.cmp .t{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.bars{margin-top:8px;display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:86px 1fr 70px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.bar .track{height:10px;background:#eef2f1;border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0f2e28;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:30;max-width:90%;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:16px;cursor:pointer;color:var(--brand)}
+.qty span{min-width:42px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.done{opacity:.55}
+.foot{font-size:11.5px;color:var(--muted);text-align:center;margin:22px 8px 8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>MedStock AI</div>
+    <div class="sub">Right supplies, right time, less waste</div>
+    <select id="clinic" aria-label="Choose clinic"></select>
+  </header>
+  <main id="view"></main>
+  <nav id="nav">
+    <button data-tab="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Today</button>
+    <button data-tab="order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-2 9H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>AI order</button>
+    <button data-tab="transfer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>Share</button>
+    <button data-tab="impact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Impact</button>
+  </nav>
+</div>
+<div class="sheet-bg" id="bg"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D = /*DATA*/null;
+const items = Object.fromEntries(D.items.map(i => [i.item_id, i]));
+const clinics = D.clinics;
+const state = { clinic: "A", tab: "today", approved: {}, transfers: {}, edits: {} };
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+const usd = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n < 100 ? 2 : 0, maximumFractionDigits: n < 100 ? 2 : 0 });
+const pct = n => Math.round(n * 100) + "%";
+
+function lines(cid) { return D.snapshot.filter(s => s.clinic_id === cid); }
+function status(s) {
+  if (s.stockout_risk) return { cls: "red", label: s.weeks_cover < 0.5 ? "Out now" : "Runs out soon", rank: 0 };
+  if (s.expiry_risk_units > 0) return { cls: "amber", label: "Expiry risk", rank: 1 };
+  if (s.overstock) return { cls: "amber", label: "Overstocked", rank: 2 };
+  return { cls: "green", label: "Healthy", rank: 3 };
+}
+function qtyFor(s) { const k = s.clinic_id + s.item_id; return state.edits[k] ?? s.suggested_order; }
+
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2200); }
+
+/* ---------- views ---------- */
+function viewToday() {
+  const L = lines(state.clinic);
+  const risk = L.filter(s => s.stockout_risk).length;
+  const over = L.filter(s => s.overstock || s.expiry_risk_units > 0).length;
+  const cover = L.reduce((a, s) => a + Math.min(s.weeks_cover, 26), 0) / L.length;
+  const ci = D.clinic_impact[state.clinic];
+  const sorted = [...L].sort((a, b) => status(a).rank - status(b).rank || a.weeks_cover - b.weeks_cover);
+  return `
+  <div class="banner">Good morning. MedStock AI checked <b>${L.length} items</b> against this week's demand forecast.</div>
+  <div class="kpis">
+    <div class="kpi red"><div class="v">${risk}</div><div class="l">items about to run out</div></div>
+    <div class="kpi amber"><div class="v">${over}</div><div class="l">items over-stocked or expiring</div></div>
+    <div class="kpi"><div class="v">${cover.toFixed(1)} wk</div><div class="l">average stock cover</div></div>
+    <div class="kpi green"><div class="v">${L.filter(s => s.suggested_order > 0).length}</div><div class="l">order lines ready for approval</div></div>
+  </div>
+  <h3>Needs attention</h3>
+  <div class="card">${sorted.map(rowHTML).join("")}</div>
+  <button class="btn" onclick="go('order')">Review AI order</button>`;
+}
+function rowHTML(s) {
+  const it = items[s.item_id], st = status(s);
+  return `<div class="row" onclick="openItem('${s.item_id}')">
+    <span class="dot" style="background:var(--${st.cls})"></span>
+    <div class="grow"><div class="name">${it.item_name}</div>
+    <div class="meta">${fmt(s.on_hand)} in stock · ${s.weeks_cover >= 99 ? "no recent use" : s.weeks_cover.toFixed(1) + " weeks left"}</div></div>
+    <span class="pill ${st.cls}">${st.label}</span><span class="chev">›</span></div>`;
+}
+
+function viewOrder() {
+  const L = lines(state.clinic).filter(s => qtyFor(s) > 0).sort((a, b) => status(a).rank - status(b).rank);
+  const done = state.approved[state.clinic];
+  const total = L.reduce((a, s) => a + qtyFor(s) * items[s.item_id].unit_cost_usd, 0);
+  return `<h2>Suggested order · ${clinics.find(c => c.clinic_id === state.clinic).clinic_name}</h2>
+  <div class="banner">Quantities come from the AI forecast for the next ${3} weeks, plus a safety buffer. The AI never orders more than the clinic can use before expiry. Adjust any line before approving.</div>
+  <div class="card ${done ? "done" : ""}">${L.map(s => {
+    const it = items[s.item_id], q = qtyFor(s);
+    return `<div class="row"><div class="grow" onclick="openItem('${s.item_id}')"><div class="name">${it.item_name}</div>
+      <div class="meta">${it.unit} · ${usd(q * it.unit_cost_usd)}</div></div>
+      <div class="qty"><button onclick="adj('${s.item_id}',-1)" aria-label="less">−</button><span>${fmt(q)}</span><button onclick="adj('${s.item_id}',1)" aria-label="more">+</button></div></div>`;
+  }).join("") || `<div class="row"><div class="grow meta">Nothing to order this week. Stock is enough.</div></div>`}</div>
+  <div class="kpis" style="margin-top:12px"><div class="kpi"><div class="v">${L.length}</div><div class="l">lines</div></div><div class="kpi"><div class="v">${usd(total)}</div><div class="l">estimated cost</div></div></div>
+  <button class="btn" ${done ? "disabled" : ""} onclick="approve()">${done ? "Order sent to supplier ✓" : "Approve and send order"}</button>
+  <p class="note">Unit costs are illustrative assumptions for the prototype.</p>`;
+}
+function adj(iid, dir) {
+  const s = D.snapshot.find(x => x.clinic_id === state.clinic && x.item_id === iid);
+  const step = Math.max(1, Math.round(s.weekly_rate / 2));
+  state.edits[state.clinic + iid] = Math.max(0, qtyFor(s) + dir * step); render();
+}
+function approve() { state.approved[state.clinic] = true; render(); toast("Order approved and sent"); }
+
+function viewTransfer() {
+  const T = D.transfers;
+  return `<h2>Share stock between clinics</h2>
+  <div class="banner">Instead of buying more, MedStock AI moves surplus stock from one clinic to a nearby clinic that is about to run out. This cuts expiry and new orders.</div>
+  <div class="card">${T.map((t, i) => {
+    const it = items[t.item_id], ok = state.transfers[i];
+    return `<div class="row ${ok ? "done" : ""}"><div class="grow"><div class="name">${it.item_name}</div>
+      <div class="meta">Clinic ${t.from_clinic} → Clinic ${t.to_clinic} · ${fmt(t.qty)} × ${it.unit} · ${usd(t.value_usd)}</div></div>
+      ${ok ? `<span class="pill green">Booked</span>` : `<button class="pill green" style="border:0;cursor:pointer" onclick="book(${i})">Approve</button>`}</div>`;
+  }).join("")}</div>
+  <p class="note">${T.length} transfers worth ${usd(T.reduce((a, t) => a + t.value_usd, 0))} of stock that would otherwise be bought new or left to expire.</p>`;
+}
+function book(i) { state.transfers[i] = true; render(); toast("Transfer booked"); }
+
+function cmp(title, base, ai, unit, lowerBetter = true, fmtF = fmt) {
+  const max = Math.max(base, ai) || 1;
+  const change = base ? (ai - base) / base : 0;
+  const good = lowerBetter ? change < 0 : change > 0;
+  return `<div class="cmp"><div class="t"><span>${title}</span><span class="pill ${good ? "green" : "grey"}">${change > 0 ? "+" : ""}${Math.abs(change) < 0.01 ? (change * 100).toFixed(1) : Math.round(change * 100)}%</span></div>
+  <div class="bars">
+    <div class="bar"><span>Current practice</span><div class="track"><div class="fill" style="width:${base / max * 100}%;background:var(--grey)"></div></div><span class="val">${fmtF(base)}${unit}</span></div>
+    <div class="bar"><span>MedStock AI</span><div class="track"><div class="fill" style="width:${ai / max * 100}%;background:var(--brand-2)"></div></div><span class="val">${fmtF(ai)}${unit}</span></div>
+  </div></div>`;
+}
+function viewImpact() {
+  const I = D.impact, M = D.model;
+  const swb = I.stockout_weeks_baseline, swa = I.stockout_weeks_ai;
+  return `<h2>12-month impact test · 8 clinics, 20 items</h2>
+  <div class="kpis">
+    <div class="kpi green"><div class="v">−${pct(I.expiry_reduction)}</div><div class="l">expired medicines</div></div>
+    <div class="kpi green"><div class="v">−${Math.round((1 - I.avg_inventory_ai / I.avg_inventory_baseline) * 100)}%</div><div class="l">stock held on shelves</div></div>
+    <div class="kpi green"><div class="v">−${pct(1 - swa / swb)}</div><div class="l">weeks with a stockout</div></div>
+    <div class="kpi green"><div class="v">+${fmt(I.extra_units_served)}</div><div class="l">more units reached patients</div></div>
+  </div>
+  <h3>Current practice vs MedStock AI</h3>
+  <div class="card">
+    ${cmp("Units expired (waste)", I.expired_units_baseline, I.expired_units_ai, "")}
+    ${cmp("Average stock held", I.avg_inventory_baseline, I.avg_inventory_ai, "")}
+    ${cmp("Item-weeks with a stockout", swb, swa, "")}
+    ${cmp("Units procured", I.ordered_units_baseline, I.ordered_units_ai, "")}
+    ${cmp("Patient demand met", I.fill_rate_baseline * 100, I.fill_rate_ai * 100, "%", false, v => v.toFixed(1))}
+  </div>
+  <h3>Forecast accuracy (avg weekly units, last 12 months)</h3>
+  <div class="card" style="padding:12px 14px">${chartMonthly()}
+    <div class="legend"><span><i style="background:var(--ink)"></i>Actual demand</span><span><i style="background:var(--brand-2)"></i>AI forecast</span><span><i style="background:var(--grey)"></i>Last year's average (today's method)</span></div>
+    <p class="note">Weekly forecast error: AI ${pct(M.wape_model)} vs ${pct(M.wape_amc)} for the average-consumption method.</p></div>
+  <h3>How we tested</h3>
+  <div class="card" style="padding:12px 14px;font-size:13.5px">
+    Both policies faced the same demand, the same 2-week delivery time and the same shelf life. <b>Current practice</b> orders every quarter, topping up to 4 months of last year's average use. <b>MedStock AI</b> orders weekly from a machine-learning forecast (gradient boosting, Poisson loss) with a 98% service buffer, and caps each order at what can be used before expiry.
+    <p class="note">${D.data_note}</p></div>`;
+}
+
+function chartMonthly() {
+  const m = D.monthly_test, W = 380, H = 160, P = 26;
+  const all = [...m.actual, ...m.model, ...m.amc], mx = Math.max(...all) * 1.08, mn = Math.min(...all) * 0.9;
+  const x = i => P + i * (W - P - 8) / (m.months.length - 1), y = v => H - 20 - (v - mn) / (mx - mn) * (H - 34);
+  const path = (arr) => arr.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const labels = m.months.map((mo, i) => i % 2 === 0 ? `<text x="${x(i)}" y="${H - 4}" font-size="10" fill="#5d6f6a" text-anchor="middle">${new Date(mo + "-01").toLocaleString("en", { month: "short" })}</text>` : "").join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Monthly demand vs forecasts">
+    ${[0.25, 0.5, 0.75].map(f => `<line x1="${P}" x2="${W - 8}" y1="${y(mn + f * (mx - mn))}" y2="${y(mn + f * (mx - mn))}" stroke="#eef2f1"/>`).join("")}
+    <path d="${path(m.amc)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="${path(m.model)}" fill="none" stroke="#14b8a6" stroke-width="2.5"/>
+    <path d="${path(m.actual)}" fill="none" stroke="#14231f" stroke-width="2"/>${labels}</svg>`;
+}
+
+function chartItem(s) {
+  const h = s.history, p = s.history_pred, f = s.forecast, W = 380, H = 150, P = 8;
+  const n = h.length + f.length, all = [...h, ...p, ...f], mx = Math.max(...all, 1) * 1.1;
+  const x = i => P + i * (W - 2 * P) / (n - 1), y = v => H - 18 - v / mx * (H - 28);
+  const path = (arr, off = 0) => arr.map((v, i) => `${i ? "L" : "M"}${x(i + off).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const off = h.length - p.length;
+  const fc = [h[h.length - 1], ...f];
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly demand and forecast">
+    <rect x="${x(h.length - 1)}" y="4" width="${x(n - 1) - x(h.length - 1)}" height="${H - 22}" fill="#e6f5f3" rx="6"/>
+    <text x="${(x(h.length - 1) + x(n - 1)) / 2}" y="16" font-size="10" fill="#0f766e" text-anchor="middle" font-weight="700">NEXT 4 WEEKS</text>
+    <path d="${path(p, off)}" fill="none" stroke="#14b8a6" stroke-width="2" opacity=".55"/>
+    <path d="${path(h)}" fill="none" stroke="#14231f" stroke-width="2"/>
+    <path d="${path(fc, h.length - 1)}" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="5 4"/>
+    <text x="${P}" y="${H - 3}" font-size="10" fill="#5d6f6a">26 weeks ago</text><text x="${x(h.length - 1)}" y="${H - 3}" font-size="10" fill="#5d6f6a" text-anchor="middle">today</text></svg>`;
+}
+
+function openItem(iid) {
+  const s = D.snapshot.find(x => x.clinic_id === state.clinic && x.item_id === iid), it = items[iid], st = status(s);
+  const nextWeeks = s.forecast.reduce((a, b) => a + b, 0);
+  let why;
+  if (s.stockout_risk) why = `Stock covers only <b>${s.weeks_cover.toFixed(1)} weeks</b>, but a delivery takes 2 weeks. The AI expects <b>${fmt(nextWeeks)} ${it.unit}</b> to be used in the next 4 weeks.`;
+  else if (s.expiry_risk_units > 0) why = `<b>${fmt(s.expiry_risk_units)}</b> units will expire before the forecast demand can use them. Share them with another clinic now.`;
+  else if (s.overstock) why = `This clinic holds <b>${s.weeks_cover.toFixed(1)} weeks</b> of stock. That ties up money and shelf space, and raises the risk of expiry. Hold new orders.`;
+  else why = `Stock covers ${s.weeks_cover.toFixed(1)} weeks of forecast demand. No action needed.`;
+  $("#sheet").innerHTML = `<div class="grab"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h2 style="margin:0">${it.item_name}</h2><div class="meta">${it.unit} · ${clinics.find(c => c.clinic_id === state.clinic).clinic_name}</div></div><span class="pill ${st.cls}">${st.label}</span></div>
+    <div class="kpis" style="margin-top:12px">
+      <div class="kpi"><div class="v">${fmt(s.on_hand)}</div><div class="l">in stock${s.incoming ? ` (+${fmt(s.incoming)} on the way)` : ""}</div></div>
+      <div class="kpi"><div class="v">${fmt(s.weekly_rate)}/wk</div><div class="l">forecast use</div></div></div>
+    <h3>Weekly use and forecast</h3>${chartItem(s)}
+    <div class="legend"><span><i style="background:var(--ink)"></i>Actual</span><span><i style="background:var(--brand-2);opacity:.6"></i>AI back-test</span><span><i style="background:var(--brand)"></i>Forecast</span></div>
+    <div class="why">${why}<br><br>Suggested order: <b>${fmt(s.suggested_order)} ${it.unit}</b></div>
+    ${s.batches.length ? `<h3>Batches on the shelf</h3><table><tr><th>Batch</th><th class="n">Qty</th><th class="n">Expires in</th></tr>${s.batches.map((b, i) => `<tr><td>#${i + 1}</td><td class="n">${fmt(b.qty)}</td><td class="n">${b.expires_in_weeks} wk</td></tr>`).join("")}</table>` : ""}
+    <button class="btn ghost" onclick="closeSheet()">Close</button>`;
+  $("#sheet").classList.add("open"); $("#bg").classList.add("open");
+}
+function closeSheet() { $("#sheet").classList.remove("open"); $("#bg").classList.remove("open"); }
+$("#bg").onclick = closeSheet;
+
+function render() {
+  const v = { today: viewToday, order: viewOrder, transfer: viewTransfer, impact: viewImpact }[state.tab]();
+  $("#view").innerHTML = v + `<div class="foot">MedStock AI prototype · 10Alytics Global Hackathon 2026 · SDG 12<br>${D.data_note}</div>`;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === state.tab));
+}
+function go(tab) { state.tab = tab; render(); window.scrollTo(0, 0); }
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
+$("#clinic").innerHTML = clinics.map(c => {
+  const r = lines(c.clinic_id).filter(s => s.stockout_risk).length;
+  return `<option value="${c.clinic_id}">${c.clinic_name}${r ? ` · ${r} alerts` : ""}</option>`;
+}).join("");
+$("#clinic").value = state.clinic;
+$("#clinic").onchange = e => { state.clinic = e.target.value; render(); };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#14231f}
+.s{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;background:#f6f9f8;padding:64px 72px}
+.s.dark{background:linear-gradient(135deg,#0f766e,#0b4f4a);color:#fff}
+.tag{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#0f766e;margin-bottom:14px}
+.dark .tag{color:#99f6e4}
+h1{font-size:76px;letter-spacing:-2px;line-height:1}
+h2{font-size:44px;letter-spacing:-1px;line-height:1.1;margin-bottom:28px;max-width:1050px}
+p,li{font-size:22px;line-height:1.45}
+.muted{color:#5d6f6a}.dark .muted{color:#c8ede7}
+.foot{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;font-size:13px;color:#7c8d88}
+.dark .foot{color:#a7ddd5}
+.grid{display:grid;gap:22px}
+.card{background:#fff;border:1px solid #e1e8e6;border-radius:18px;padding:24px 26px}
+.card h4{font-size:22px;margin-bottom:8px}
+.card p{font-size:18px;color:#3d4f4a}
+.big{font-size:60px;font-weight:800;letter-spacing:-2px;color:#0f766e;line-height:1}
+.quote{border-left:5px solid #14b8a6;padding:6px 0 6px 22px;font-size:22px;font-style:italic;color:#24433d;max-width:1100px}
+.phones{display:flex;gap:26px;justify-content:center;margin-top:6px}
+.phones figure{text-align:center}
+.phones img{width:208px;border-radius:22px;border:6px solid #14231f;box-shadow:0 12px 30px rgba(10,40,35,.18)}
+.phones figcaption{font-size:16px;font-weight:700;margin-top:10px}
+.phones small{display:block;font-size:13px;color:#5d6f6a;font-weight:400;max-width:210px}
+.flow{display:flex;align-items:stretch;gap:14px}
+.flow .card{flex:1;padding:20px}
+.flow .arrow{align-self:center;font-size:30px;color:#14b8a6;font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:20px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #e1e8e6}
+th{font-size:15px;color:#5d6f6a;text-transform:uppercase;letter-spacing:.6px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.g{color:#15803d;font-weight:800}
+ul{padding-left:26px}
+li{margin-bottom:8px}
+.pill{display:inline-block;background:#e6f5f3;color:#0f766e;font-weight:700;border-radius:99px;padding:6px 14px;font-size:16px;margin-right:8px}
+.dark .pill{background:rgba(255,255,255,.14);color:#fff}
+</style></head><body>
+
+<!-- 1 -->
+<section class="s dark">
+  <div class="tag">10Alytics Global Hackathon 2026 · SDG 12 · Health track</div>
+  <h1 style="margin-top:90px">MedStock AI</h1>
+  <p style="font-size:30px;margin-top:18px;max-width:900px">AI demand forecasting that keeps essential medicines on clinic shelves and stops them expiring there.</p>
+  <div style="position:absolute;left:72px;bottom:70px">
+    <p style="font-size:22px"><b>Team:</b> {{TEAM_NAME}}</p>
+    <p class="muted" style="font-size:20px">{{TEAM_MEMBERS}}</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="tag">The problem</div>
+  <h2>Clinics run out when patients need care most, then let stock expire after the peak</h2>
+  <div class="quote">"How can healthcare providers increase patient capacity and improve the availability of essential medical supplies while reducing resource wastage, unnecessary procurement, and the environmental impact of healthcare operations?"</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
+    <div class="card"><h4>Ordering looks backwards</h4><p>Orders are topped up every quarter from last year's average use. Malaria season, rainy-season diarrhoea and outbreaks are missed.</p></div>
+    <div class="card"><h4>Stockouts turn patients away</h4><p>When ACTs, test kits or ORS run out at the peak, patients go untreated or travel further for care.</p></div>
+    <div class="card"><h4>Overstock becomes waste</h4><p>After the peak, shelves are full. Short-shelf-life items like oxytocin expire, wasting money and adding medical waste.</p></div>
+  </div>
+  <div class="foot"><span>MedStock AI</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="tag">Our solution</div>
+  <h2>A phone app that tells the clinic store manager what to order, what to move, and what to watch</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h4>1 · Daily risk alerts</h4><p>Items about to run out, over-stocked, or at risk of expiry, ranked by urgency, with a plain-language reason.</p></div>
+    <div class="card"><h4>2 · AI order</h4><p>A weekly order sized from a demand forecast plus a safety buffer, capped at what can be used before expiry. One tap to approve.</p></div>
+    <div class="card"><h4>3 · Share between clinics</h4><p>Surplus stock at one clinic is moved to a nearby clinic about to run out, before anyone buys new stock.</p></div>
+    <div class="card"><h4>4 · Impact tracking</h4><p>Expiry, stockouts, stock held and procurement, compared against the clinic's old way of ordering.</p></div>
+  </div>
+  <div class="foot"><span>MedStock AI</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="tag">Working prototype</div>
+  <h2 style="margin-bottom:18px">Built mobile-first for a busy store manager</h2>
+  <div class="phones">
+    <figure><img src="ph_today.png"><figcaption>Today<small>Alerts ranked by urgency</small></figcaption></figure>
+    <figure><img src="ph_item.png"><figcaption>Item detail<small>Forecast, batches and why</small></figcaption></figure>
+    <figure><img src="ph_order.png"><figcaption>AI order<small>Adjust and approve</small></figcaption></figure>
+    <figure><img src="ph_transfer.png"><figcaption>Share<small>Clinic-to-clinic transfers</small></figcaption></figure>
+  </div>
+  <div class="foot"><span>MedStock AI · live demo: {{DEMO_URL}}</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="tag">How it works</div>
+  <h2>One forecasting model, three decisions</h2>
+  <div class="flow">
+    <div class="card"><h4>Weekly use</h4><p>Consumption per clinic and item, from stock records</p></div><div class="arrow">→</div>
+    <div class="card"><h4>Features</h4><p>Recent weeks, same week last year, rolling averages, season, clinic, item</p></div><div class="arrow">→</div>
+    <div class="card"><h4>AI forecast</h4><p>Gradient boosting with Poisson loss. One model for all 160 clinic-item series</p></div><div class="arrow">→</div>
+    <div class="card"><h4>Decisions</h4><p>Alerts · weekly order · transfers between clinics</p></div>
+  </div>
+  <div class="card" style="margin-top:26px">
+    <h4>The ordering rule</h4>
+    <p>Order up to: forecast × (2-week delivery + 1-week review) + a safety buffer for ~98% service. Stock that will expire before it can be used is not counted. No order is larger than the clinic can use before expiry. Stock is issued first-expiry-first-out.</p>
+  </div>
+  <div class="foot"><span>MedStock AI</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="tag">Data and testing</div>
+  <h2>We tested both ways of ordering on the same 12 months of demand</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h4>Data</h4><p>8 clinics × 20 essential items × 156 weeks. Demand is <b>simulated</b> with clinic size, malaria and diarrhoea seasons, harmattan respiratory illness, 5% yearly growth, outbreaks and noise. Unit costs and shelf lives are <b>illustrative assumptions</b>.</p></div>
+    <div class="card"><h4>Fair back-test</h4><p>Train on 2 years, test on the last 12 months. Both policies get the same demand, the same 2-week delivery time and the same shelf life.<br><b>Current practice:</b> quarterly top-up to 4 months of last year's average.<br><b>MedStock AI:</b> weekly, forecast-driven, expiry-capped.</p></div>
+  </div>
+  <p class="muted" style="margin-top:22px;font-size:18px">Why simulated: no public dataset gives weekly clinic-level consumption with batch expiry. Our pilot step replaces it with real clinic stock records.</p>
+  <div class="foot"><span>MedStock AI · notebook and data on GitHub</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="tag">Results</div>
+  <h2>Less waste, fewer stockouts, a quarter of the stock</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:26px">
+    <div class="card"><div class="big">−99%</div><p>expired medicines</p></div>
+    <div class="card"><div class="big">−74%</div><p>stock held on shelves</p></div>
+    <div class="card"><div class="big">−33%</div><p>item-weeks with a stockout</p></div>
+    <div class="card"><div class="big">+920</div><p>more units reached patients</p></div>
+  </div>
+  <table>
+    <tr><th>12 months · 8 clinics · 20 items</th><th class="n">Current practice</th><th class="n">MedStock AI</th><th class="n">Change</th></tr>
+    <tr><td>Units expired</td><td class="n">448</td><td class="n">5</td><td class="n g">−99%</td></tr>
+    <tr><td>Average stock held (units)</td><td class="n">38,397</td><td class="n">9,800</td><td class="n g">−74%</td></tr>
+    <tr><td>Units procured</td><td class="n">209,478</td><td class="n">204,026</td><td class="n g">−2.6%</td></tr>
+    <tr><td>Patient demand met</td><td class="n">96.4%</td><td class="n">96.8%</td><td class="n g">+0.4 pts</td></tr>
+  </table>
+  <div class="foot"><span>Simulated data, illustrative costs. Validate in pilot.</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="tag">Why it works</div>
+  <h2>Smaller, smarter orders beat a better guess alone</h2>
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:start">
+    <div class="card" style="padding:18px">{{CHART}}
+      <p style="font-size:15px;margin-top:8px" class="muted"><b style="color:#14231f">—</b> actual &nbsp; <b style="color:#14b8a6">—</b> AI forecast &nbsp; <b style="color:#94a3b8">- -</b> last year's average (today's method). Average weekly units per month, test year.</p></div>
+    <div>
+      <ul>
+        <li>The AI forecast follows the malaria and rainy-season peaks. Last year's average stays flat.</li>
+        <li>Weekly forecast error: <b>31.6%</b> for the AI vs 33.0% for last year's average.</li>
+        <li>Most of the gain comes from <b>ordering little and often</b> with an <b>expiry cap</b>. Stock arrives just before it is needed, not months early.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>MedStock AI</span><span>8</span></div>
+</section>
+
+<!-- 9 -->
+<section class="s">
+  <div class="tag">SDG 12 impact</div>
+  <h2>How MedStock AI supports responsible consumption and production</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card"><h4>Less waste</h4><p>Near-zero expired stock means less medicine destroyed and less pharmaceutical waste to burn or bury.</p></div>
+    <div class="card"><h4>Less unnecessary procurement</h4><p>Fewer units bought, and surplus is shared between clinics before new stock is ordered.</p></div>
+    <div class="card"><h4>Better use of resources</h4><p>A quarter of the stock frees money, shelf space and cold-chain capacity for other needs.</p></div>
+    <div class="card"><h4>More patients served</h4><p>Fewer stockout weeks during malaria and diarrhoea peaks, when demand is highest.</p></div>
+  </div>
+  <p class="muted" style="margin-top:20px;font-size:18px">Pilot metrics: expiry value per month, stockout weeks per item, weeks of stock held, procurement spend, patients turned away.</p>
+  <div class="foot"><span>MedStock AI</span><span>9</span></div>
+</section>
+
+<!-- 10 -->
+<section class="s">
+  <div class="tag">Scalability and sustainability</div>
+  <h2>From one clinic to a whole state, then online</h2>
+  <div class="flow">
+    <div class="card"><h4>1 · Pilot</h4><p>10 clinics for 3 months. Load existing stock records. Compare against each clinic's own history.</p></div><div class="arrow">→</div>
+    <div class="card"><h4>2 · State rollout</h4><p>One model serves hundreds of clinics. Transfers get more valuable as more clinics join.</p></div><div class="arrow">→</div>
+    <div class="card"><h4>3 · Integrate</h4><p>Connect to existing health information and supply systems. Offline-first app for low-connectivity areas.</p></div><div class="arrow">→</div>
+    <div class="card" style="border-color:#14b8a6;background:#f0fbf9"><h4>4 · Sell online</h4><p>Pharmacies sync live stock to delivery apps such as Glovo and Chowdeck, so customers never order medicines that are out of stock.</p></div>
+  </div>
+  <div class="card" style="margin-top:26px"><h4>Who pays</h4><p>A low per-site subscription paid by state health agencies, NGOs, health programmes, private clinic chains and community pharmacies. The savings from less expiry and less overstock help cover the cost.</p></div>
+  <div class="foot"><span>MedStock AI</span><span>10</span></div>
+</section>
+
+<!-- 11 -->
+<section class="s dark">
+  <div class="tag">Try it</div>
+  <h2 style="font-size:52px;margin-top:40px">Right supplies, right time, less waste.</h2>
+  <p style="font-size:24px;margin-top:10px">We are looking for clinics and partners to pilot MedStock AI with real stock records.</p>
+  <div style="margin-top:56px;display:grid;gap:14px">
+    <p><span class="pill">Live demo</span>{{DEMO_URL}}</p>
+    <p><span class="pill">GitHub</span>{{REPO_URL}}</p>
+  </div>
+  <p class="muted" style="position:absolute;left:72px;bottom:56px;font-size:18px">{{TEAM_NAME}} · #10AlyticsHackathon2026 · #SDG12</p>
+</section>
+</body></html>
