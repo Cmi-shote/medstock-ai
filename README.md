@@ -111,7 +111,7 @@ The app is one static HTML file, so GitHub Pages hosts it for free:
 1. **Pilot:** connect to the clinic's existing stock records (paper stock cards photographed, DHIS2/LMIS exports, or a simple entry form) for 3 months, and compare against the clinic's own history.
 2. **State level:** the same global model covers many clinics at once. Transfers become more valuable as more clinics join.
 3. **Offline-first mobile app** for clinics with poor connectivity, syncing when online.
-4. **Sell online (future):** community pharmacies list medicines on delivery apps such as Glovo and Chowdeck, and today those listings are kept up to date by hand. MedStock AI already knows live stock for every item, so it can keep those listings accurate:
+4. **Sell online (future):** community pharmacies list medicines on delivery apps (for example, Glovo and Chowdeck in Nigeria), and today those listings are kept up to date by hand. MedStock AI already knows live stock for every item, so it can keep those listings accurate:
    - **Glovo:** retail partners can update stock and prices with a CSV file or, for integrated partners, the Stock & Price API ([Glovo Q-Commerce integrations](https://qcommerce-integrations.glovoapp.com)). MedStock AI would generate that file or call the API.
    - **Chowdeck:** vendors update items and stock status in the Vendor Dashboard ([Chowdeck vendor guide](https://help.chowdeck.com/en/articles/8874019-how-do-i-navigate-the-vendor-dashboard)). MedStock AI would provide a daily stock list until an integration is available.
    - Result: fewer orders for out-of-stock medicines, fewer cancelled orders and wasted delivery trips. A live integration needs partner access from each platform, so this is on the roadmap and not in the prototype.
