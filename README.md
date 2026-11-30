@@ -3,7 +3,7 @@
 **Right supplies, right time, less waste.**
 AI demand forecasting for clinic medical supplies. Built for the **10Alytics Global Hackathon 2026**, under **SDG 12 (Responsible Consumption and Production)**, Health track.
 
-> **Live prototype:** `https://<your-github-username>.github.io/medstock-ai/` (see [Deployment](#deployment))
+> **Live prototype:** [https://cmi-shote.github.io/medstock-ai/app/](https://cmi-shote.github.io/medstock-ai/app/) (see [Deployment](#deployment))
 
 ---
 
