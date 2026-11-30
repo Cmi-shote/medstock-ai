@@ -3,7 +3,7 @@
 **Right supplies, right time, less waste.**
 AI demand forecasting for clinic medical supplies. Built for the **10Alytics Global Hackathon 2026**, under **SDG 12 (Responsible Consumption and Production)**, Health track.
 
-> **Live prototype:** [https://cmi-shote.github.io/medstock-ai/app/](https://cmi-shote.github.io/medstock-ai/app/) (see [Deployment](#deployment))
+> **Live prototype:** [https://cmi-shote.github.io/medstock-ai/app/](https://cmi-shote.github.io/medstock-ai/app/)
 
 ---
 
@@ -97,14 +97,6 @@ python scripts/build_app.py     # rebuilds app/index.html
 Then open `app/index.html` in any browser. No server or internet is needed.
 
 To re-run the notebook: `jupyter nbconvert --to notebook --execute --inplace notebooks/medstock_ai.ipynb`
-
-## Deployment
-
-The app is one static HTML file, so GitHub Pages hosts it for free:
-
-1. Push this folder to a **public** GitHub repository named `medstock-ai`.
-2. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch `main`, folder `/ (root)`. Save.
-3. After about a minute the app is live at `https://<your-github-username>.github.io/medstock-ai/`. The root `index.html` redirects to `app/`.
 
 ## Scaling path
 
